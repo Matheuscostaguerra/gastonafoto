@@ -24,6 +24,8 @@ Regras:
 - Retorne SOMENTE o HTML, nada mais.
 `;
 
+let totalGasto = 0;
+let comprovantesLidos = 0;
 
 async function lerfoto() {
     let foto = document.querySelector(".foto").files[0];
@@ -32,6 +34,15 @@ async function lerfoto() {
         console.log("Nenhuma imagem selecionada");
         return;
     }
+
+    // Cria o card de loading
+    let loadingHTML = `
+        <div class="item-nota loading-item" id="loading-atual">
+            <div class="spinner"></div>
+            <p>Lendo comprovante...</p>
+        </div>
+    `;
+    document.querySelector(".lista").insertAdjacentHTML("beforeend", loadingHTML);
 
     let leitor = new FileReader();
     leitor.onload = async function (evento) {
@@ -47,7 +58,25 @@ async function lerfoto() {
 
         console.log(texto);
 
+        // Remove o loading antes de inserir o resultado
+        document.getElementById("loading-atual")?.remove();
+
         document.querySelector(".lista").insertAdjacentHTML("beforeend", texto);
+
+        // Extrai o valor total da nota recém-inserida
+        let valorTexto = texto.match(/class="valor-total">R\$\s*([\d.,]+)/);
+
+        if (valorTexto && valorTexto[1]) {
+            let valorNumerico = parseFloat(
+                valorTexto[1].replace(/\./g, "").replace(",", ".")
+            );
+
+            if (!isNaN(valorNumerico)) {
+                totalGasto += valorNumerico;
+                comprovantesLidos++;
+                atualizarResumo();
+            }
+        }
     };
 
     leitor.readAsDataURL(foto);
