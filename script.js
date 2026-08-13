@@ -81,3 +81,10 @@ async function lerfoto() {
 
     leitor.readAsDataURL(foto);
 }
+function atualizarResumo() {
+    document.querySelector(".total-gasto").textContent =
+        "R$ " + totalGasto.toFixed(2).replace(".", ",");
+
+    document.querySelector(".label-lidos").textContent =
+        comprovantesLidos + " comprovante" + (comprovantesLidos === 1 ? "" : "s") + " lidos";
+}
