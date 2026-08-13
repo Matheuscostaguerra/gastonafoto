@@ -1,0 +1,189 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #eef1f4;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Topo */
+.topo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.topo h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+}
+
+.subtitulo {
+    font-size: 0.95rem;
+    color: #6b7280;
+    font-weight: 400;
+}
+
+/* Card verde */
+.card-total {
+    background: #0f766e;
+    border-radius: 16px;
+    padding: 24px 40px;
+    margin-bottom: 20px;
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+}
+
+.label-total {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 6px;
+}
+
+.card-total h2 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 4px 0;
+}
+
+.label-lidos {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    margin-top: 6px;
+}
+
+/* Caixa de upload */
+.upload-box {
+    background: #ffffff;
+    border: 2px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 22px 40px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    font-size: 1rem;
+    color: #374151;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: block;
+}
+
+.upload-box:hover {
+    border-color: #94a3b8;
+    background: #f9fafb;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+/* Rodapé */
+.rodape {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: #9ca3af;
+    text-align: center;
+}
+
+/* Responsividade */
+@media (max-width: 500px) {
+    .card-total,
+    .upload-box {
+        max-width: 100%;
+    }
+}
+.gasto-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #fff;
+    padding: 12px 16px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 8px;
+}
+
+.gasto-emoji {
+    font-size: 28px;
+}
+
+.gasto-info {
+    flex: 1;
+}
+
+.gasto-descricao {
+    font-weight: bold;
+    margin: 0;
+}
+
+.gasto-categoria, .gasto-data {
+    font-size: 12px;
+    color: #666;
+    margin: 2px 0;
+}
+
+.gasto-valor {
+    font-weight: bold;
+    color: #e63946;
+}
+/* Item da nota (discriminação dos produtos) */
+.item-nota {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 420px;
+}
+
+.item-nota h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+
+.linha-produto {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: #4b5563;
+    margin-bottom: 6px;
+}
+
+.linha-total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e7eb;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #1a1a1a;
+}
+
+.valor-total {
+    color: #0f766e;
+    font-weight: 800;
+}
+.lista {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
